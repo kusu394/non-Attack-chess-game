@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Non-Attack chess</title>
+    <link rel="stylesheet" href="./main.css" />
+</head>
+
+<body>
+    <main class="app">
+        <section class="top">
+            <div class="boardArea">
+                <div id="board" class="board" aria-label="4x4 board"></div>
+                <button id="impossibleBtn" class="btn btn-secondary" type="button">impossible</button>
+            </div>
+
+            <div id="message" class="message" aria-live="polite"></div>
+        </section>
+
+        <footer class="bottom">
+            <div class="stat">問題 <span id="qNum">1</span></div>
+            <div class="stat">残り <span id="time">45.0</span>s</div>
+            <div class="stat">正解 <span id="score">0</span></div>
+
+            <button id="startBtn" class="btn btn-primary" type="button">スタート</button>
+            <button id="restartBtn" class="btn btn-ghost" type="button" disabled>リスタート</button>
+            <button id="tutorialBtn" class="btn btn-ghost" type="button">tutorial</button>
+        </footer>
+
+        <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+            <div class="modal">
+                <div class="modalTitle">Time Up</div>
+                <div class="modalText">スコア：<span id="finalScore">0</span> point</div>
+                <button id="againBtn" class="btn btn-primary" type="button">もう一度</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="tutorialOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="tutorial">
+        <div class="modal">
+            <div class="modalTitle">Tutorial</div>
+            <div class="modalText">
+                <p><b>目的</b>：4×4の盤面にある駒（3〜4個）を、<b>1手だけ</b>動かして、<b>どの駒も互いに攻撃しない</b>状態にします。</p>
+
+                <p><b>駒</b>：Queen / Rook / Bishop / Knight</p>
+
+                <p><b>操作</b></p>
+                <ul>
+                    <li>駒をクリックして選択</li>
+                    <li>青い候補マスのどれかをクリックして移動（空マスのみ）</li>
+                </ul>
+
+                <p><b>impossible</b></p>
+                <ul>
+                    <li>どう動かしてもクリアできないと思ったら <b>impossible</b> と解答します。</li>
+                    <li>もしクリアできる問題で押してしまうと、<b>正解の動き</b>が表示されます。</li>
+                </ul>
+
+                <p><b>不正解表示</b></p>
+                <ul>
+                    <li>間違った動かし方をすると、<b>攻撃している駒の一例</b>として赤い2マスが表示されます。</li>
+                </ul>
+
+                <p><b>スコア</b>：制限時間 <b>45秒</b> の間の「正解数×2 - 不正解数」がスコアです。</p>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+                <button id="tutorialCloseBtn" class="btn btn-primary" type="button">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
