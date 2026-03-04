@@ -20,9 +20,19 @@
         </section>
 
         <footer class="bottom">
+            <div class="modePicker" aria-label="layout mode">
+                <label class="modeOpt">
+                    <input type="radio" name="layoutMode" id="modePc" value="pc" checked>
+                    PC
+                </label>
+                <label class="modeOpt">
+                    <input type="radio" name="layoutMode" id="modeMobile" value="mobile">
+                    スマホ
+                </label>
+            </div>
             <div class="stat">問題 <span id="qNum">1</span></div>
             <div class="stat">残り <span id="time">45.0</span>s</div>
-            <div class="stat">正解 <span id="score">0</span></div>
+            <div class="stat">スコア <span id="score">0</span></div>
 
             <button id="startBtn" class="btn btn-primary" type="button">スタート</button>
             <button id="restartBtn" class="btn btn-ghost" type="button" disabled>リスタート</button>

@@ -237,3 +237,89 @@ body {
     margin: 4px 0;
     line-height: 1.5;
 }
+
+/* ===== Layout mode picker ===== */
+.modePicker {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .55);
+}
+
+.modeOpt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.modeOpt input {
+    transform: translateY(1px);
+}
+
+/* ===== Mode switching via body class ===== */
+/* デフォルトはPC相当（今まで通り） */
+body.mode-pc .boardArea {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+body.mode-pc .board {
+    width: 420px;
+    height: 420px;
+}
+
+/* ✅ 縦向きスマホ最適化 */
+body.mode-mobile .app {
+    padding: 12px;
+    gap: 10px;
+}
+
+body.mode-mobile .boardArea {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+/* 盤面を画面幅にフィット（正方形維持） */
+body.mode-mobile .board {
+    width: min(92vw, 520px);
+    height: min(92vw, 520px);
+    margin: 0 auto;
+}
+
+/* impossible ボタンを盤の下に広く */
+body.mode-mobile #impossibleBtn {
+    width: min(92vw, 520px);
+    margin: 0 auto;
+}
+
+/* メッセージも読みやすく */
+body.mode-mobile .message {
+    font-size: 14px;
+}
+
+/* フッターは折り返し、ボタンは横並び→2列でも崩れない */
+body.mode-mobile .bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.mode-mobile .bottom .stat {
+    flex: 0 0 auto;
+}
+
+body.mode-mobile .bottom .btn {
+    flex: 1 1 160px;
+}
+
+/* モードピッカーは上段に収まりやすく */
+body.mode-mobile .modePicker {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+}

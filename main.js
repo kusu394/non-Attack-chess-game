@@ -27,6 +27,8 @@ const scoreEl = document.getElementById("score");
 
 const startBtn = document.getElementById("startBtn");
 const restartBtn = document.getElementById("restartBtn");
+const modePc = document.getElementById("modePc");
+const modeMobile = document.getElementById("modeMobile");
 
 const overlayEl = document.getElementById("overlay");
 const finalScoreEl = document.getElementById("finalScore");
@@ -516,7 +518,7 @@ function updateScore() {
 // ---------- boot ----------
 buildBoard();
 render();
-setMessage("スタートで開始。");
+setMessage("スタートで開始。スコアは「正解数×2 - 不正解数」です。");
 
 impossibleBtn.addEventListener("click", onImpossible);
 startBtn.addEventListener("click", startGame);
@@ -544,3 +546,31 @@ document.addEventListener("keydown", (e) => {
         closeTutorial();
     }
 });
+
+function applyLayoutMode(mode) {
+    const m = (mode === "mobile") ? "mobile" : "pc";
+    document.body.classList.toggle("mode-mobile", m === "mobile");
+    document.body.classList.toggle("mode-pc", m === "pc");
+    localStorage.setItem("layoutMode", m);
+
+    if (modePc && modeMobile) {
+        modePc.checked = (m === "pc");
+        modeMobile.checked = (m === "mobile");
+    }
+}
+
+function initLayoutMode() {
+    // 保存があればそれを優先。なければ画面幅で初期値を決める
+    const saved = localStorage.getItem("layoutMode");
+    if (saved === "pc" || saved === "mobile") {
+        applyLayoutMode(saved);
+    } else {
+        applyLayoutMode(window.matchMedia("(max-width: 520px)").matches ? "mobile" : "pc");
+    }
+}
+
+modePc?.addEventListener("change", () => { if (modePc.checked) applyLayoutMode("pc"); });
+modeMobile?.addEventListener("change", () => { if (modeMobile.checked) applyLayoutMode("mobile"); });
+
+// 初期化
+initLayoutMode();
